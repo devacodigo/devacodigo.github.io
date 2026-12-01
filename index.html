@@ -12,7 +12,12 @@
 <meta property="og:url" content="https://devacodigo.github.io/" />
 <meta property="og:title" content="Devanshu Agrawal — AI Engineer" />
 <meta property="og:description" content="Production-grade Generative AI & Agentic AI systems. LangChain, LangGraph, RAG, ReAct agents. Databricks Certified." />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://devacodigo.github.io/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Devanshu Agrawal, AI Engineer: Agentic AI, RAG and LLM evaluation" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://devacodigo.github.io/og-image.png" />
 <meta name="twitter:title" content="Devanshu Agrawal — AI Engineer" />
 <meta name="twitter:description" content="Production-grade Generative AI & Agentic AI systems. LangChain, LangGraph, RAG, ReAct agents." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ededef'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%230a0b0d'%3EDA%3C/text%3E%3C/svg%3E" />
@@ -539,10 +544,10 @@ footer span { color: var(--text-dim); }
       <a class="btn btn-secondary" href="#contact">Contact</a>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="num" data-count="3">3+</div><div class="label">Years Experience</div></div>
-      <div class="stat"><div class="num" data-count="20">20+</div><div class="label">Production APIs</div></div>
-      <div class="stat"><div class="num" data-count="600">600+</div><div class="label">LeetCode Problems</div></div>
-      <div class="stat"><div class="num" data-count="90" data-suffix="%">90%</div><div class="label">Eval Accuracy</div></div>
+      <div class="stat"><div class="num">3+</div><div class="label">Years Experience</div></div>
+      <div class="stat"><div class="num">20+</div><div class="label">Production APIs</div></div>
+      <div class="stat"><div class="num">600+</div><div class="label">LeetCode Problems</div></div>
+      <div class="stat"><div class="num">90%</div><div class="label">Eval Accuracy</div></div>
     </div>
   </section>
 
@@ -873,12 +878,12 @@ footer span { color: var(--text-dim); }
       </div>
       <div class="featured-side">
         <div class="eni-stats-panel">
-          <div class="eni-stat"><span class="num" data-count="19">19+</span><span class="label">Services</span></div>
-          <div class="eni-stat"><span class="num" data-count="300">300+</span><span class="label">Screens</span></div>
-          <div class="eni-stat"><span class="num" data-count="20">20+</span><span class="label">APIs</span></div>
-          <div class="eni-stat"><span class="num" data-count="100">100+</span><span class="label">Endpoints</span></div>
-          <div class="eni-stat"><span class="num" data-count="25" data-suffix="%">25%</span><span class="label">Latency ↓</span></div>
-          <div class="eni-stat"><span class="num" data-count="40" data-suffix="%">40%</span><span class="label">Deploy effort ↓</span></div>
+          <div class="eni-stat"><span class="num">19+</span><span class="label">Services</span></div>
+          <div class="eni-stat"><span class="num">300+</span><span class="label">Screens</span></div>
+          <div class="eni-stat"><span class="num">20+</span><span class="label">APIs</span></div>
+          <div class="eni-stat"><span class="num">100+</span><span class="label">Endpoints</span></div>
+          <div class="eni-stat"><span class="num">25%</span><span class="label">Latency ↓</span></div>
+          <div class="eni-stat"><span class="num">40%</span><span class="label">Deploy effort ↓</span></div>
         </div>
         <div class="eni-arch">
           <div class="eni-arch-layer">
@@ -1034,24 +1039,6 @@ if (reduceMotion) {
     });
   }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
   revealEls.forEach(el => revealIO.observe(el));
-}
-
-/* ── Animated counters (HTML already holds the final value) ── */
-if (!reduceMotion) {
-  const countIO = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      const el = en.target, target = +el.dataset.count, suffix = el.dataset.suffix ?? '+';
-      const start = performance.now(), dur = 1100;
-      (function tick(now) {
-        const t = Math.min((now - start) / dur, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))) + suffix;
-        if (t < 1) requestAnimationFrame(tick);
-      })(start);
-      countIO.unobserve(el);
-    });
-  }, { threshold: .5 });
-  document.querySelectorAll('[data-count]').forEach(el => countIO.observe(el));
 }
 
 /* ── Card spotlight follows the pointer ── */
